@@ -87,14 +87,14 @@ function DesignSystemsManager({
     try {
       setIsSaving(true);
       const created = await createDesignSystem({
-        name: `Design system ${designSystems.length + 1}`,
+        name: `Hệ thống thiết kế ${designSystems.length + 1}`,
         content: NEW_DESIGN_SYSTEM_CONTENT,
       });
       setEditingId(created.id);
-      toast.success("Design system created.");
+      toast.success("Đã tạo hệ thống thiết kế.");
     } catch (error) {
       console.error("Failed to create design system", error);
-      toast.error("Could not create design system.");
+      toast.error("Không thể tạo hệ thống thiết kế.");
     } finally {
       setIsSaving(false);
     }
@@ -107,7 +107,7 @@ function DesignSystemsManager({
 
     const name = draftName.trim();
     if (!name) {
-      toast.error("Design system name is required.");
+      toast.error("Vui lòng nhập tên hệ thống thiết kế.");
       return;
     }
 
@@ -117,10 +117,10 @@ function DesignSystemsManager({
         name,
         content: draftContent,
       });
-      toast.success("Design system saved.");
+      toast.success("Đã lưu hệ thống thiết kế.");
     } catch (error) {
       console.error("Failed to save design system", error);
-      toast.error("Could not save design system.");
+      toast.error("Không thể lưu hệ thống thiết kế.");
     } finally {
       setIsSaving(false);
     }
@@ -133,7 +133,7 @@ function DesignSystemsManager({
 
     if (
       !window.confirm(
-        `Delete "${editingDesignSystem.name}"? This cannot be undone.`
+        `Xóa "${editingDesignSystem.name}"? Hành động này không thể hoàn tác.`
       )
     ) {
       return;
@@ -149,10 +149,10 @@ function DesignSystemsManager({
         (item) => item.id !== editingDesignSystem.id
       );
       setEditingId(next?.id ?? null);
-      toast.success("Design system deleted.");
+      toast.success("Đã xóa hệ thống thiết kế.");
     } catch (error) {
       console.error("Failed to delete design system", error);
-      toast.error("Could not delete design system.");
+      toast.error("Không thể xóa hệ thống thiết kế.");
     } finally {
       setIsSaving(false);
     }
@@ -170,7 +170,7 @@ function DesignSystemsManager({
             className="flex-1"
             data-testid="manage-design-system-select"
           >
-            <SelectValue placeholder="No design systems yet" />
+            <SelectValue placeholder="Chưa có hệ thống thiết kế nào" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -179,7 +179,7 @@ function DesignSystemsManager({
                   {designSystem.name}
                   {selectedDesignSystemId === designSystem.id && (
                     <span className="ml-2 text-xs text-violet-600 dark:text-violet-400">
-                      Default
+                      Mặc định
                     </span>
                   )}
                 </SelectItem>
@@ -193,7 +193,7 @@ function DesignSystemsManager({
           onClick={handleCreate}
           disabled={isSaving}
         >
-          + New
+          + Tạo mới
         </Button>
       </div>
 
@@ -204,19 +204,19 @@ function DesignSystemsManager({
               htmlFor="design-system-name"
               className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-zinc-300"
             >
-              Name
+              Tên
             </label>
             <div className="flex items-center gap-2">
               <Input
                 id="design-system-name"
                 value={draftName}
                 onChange={(event) => setDraftName(event.target.value)}
-                placeholder="e.g. Marketing site"
+                placeholder="VD: Trang giới thiệu sản phẩm"
                 data-testid="design-system-name"
               />
               {isDefault && (
                 <span className="shrink-0 rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">
-                  Default
+                  Mặc định
                 </span>
               )}
             </div>
@@ -227,13 +227,13 @@ function DesignSystemsManager({
               htmlFor="design-system-content"
               className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-zinc-300"
             >
-              Instructions
+              Quy tắc hướng dẫn
             </label>
             <Textarea
               id="design-system-content"
               value={draftContent}
               onChange={(event) => setDraftContent(event.target.value)}
-              placeholder="Fill in details about colors, fonts, components, and layout preferences..."
+              placeholder="Nhập chi tiết về bảng màu, phông chữ, thành phần giao diện và bố cục mong muốn..."
               className="min-h-[240px] font-mono text-xs"
               data-testid="design-system-content"
             />
@@ -248,7 +248,7 @@ function DesignSystemsManager({
               disabled={isSaving}
               className="text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
             >
-              Delete
+              Xóa
             </Button>
             <div className="flex items-center gap-2">
               <Button
@@ -262,7 +262,7 @@ function DesignSystemsManager({
                 }
                 disabled={isSaving}
               >
-                {isDefault ? "Remove as default" : "Set as default"}
+                {isDefault ? "Bỏ mặc định" : "Đặt làm mặc định"}
               </Button>
               <Button
                 type="button"
@@ -270,15 +270,15 @@ function DesignSystemsManager({
                 onClick={handleSave}
                 disabled={isSaving || !isDirty}
               >
-                {isDirty ? "Save changes" : "Saved"}
+                {isDirty ? "Lưu thay đổi" : "Đã lưu"}
               </Button>
             </div>
           </div>
         </div>
       ) : (
         <div className="rounded-md border border-dashed border-gray-200 px-4 py-10 text-center text-sm text-gray-500 dark:border-zinc-700 dark:text-zinc-400">
-          No design systems yet. Click <span className="font-medium">+ New</span>{" "}
-          to create one.
+          Chưa có hệ thống thiết kế nào. Nhấn <span className="font-medium">+ Tạo mới</span>{" "}
+          để bắt đầu.
         </div>
       )}
     </div>

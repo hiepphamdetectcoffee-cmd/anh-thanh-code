@@ -24,12 +24,12 @@ function ImportCodeSection({ importFromCode }: Props) {
 
   const doImport = () => {
     if (code === "") {
-      toast.error("Please paste in some code");
+      toast.error("Vui lòng dán mã nguồn HTML");
       return;
     }
 
     if (stack === undefined) {
-      toast.error("Please select your stack");
+      toast.error("Vui lòng chọn công nghệ");
       return;
     }
 
@@ -39,14 +39,14 @@ function ImportCodeSection({ importFromCode }: Props) {
     <Dialog>
       <DialogTrigger asChild>
         <Button className="import-from-code-btn" variant="secondary">
-          Import from Code
+          Nhập từ mã nguồn
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Paste in your HTML code</DialogTitle>
+          <DialogTitle>Dán mã nguồn HTML của bạn</DialogTitle>
           <DialogDescription>
-            Make sure that the code you're importing is valid HTML.
+            Đảm bảo mã nguồn bạn nhập là HTML hợp lệ.
           </DialogDescription>
         </DialogHeader>
 
@@ -59,13 +59,13 @@ function ImportCodeSection({ importFromCode }: Props) {
         <OutputSettingsSection
           stack={stack}
           setStack={(config: Stack) => setStack(config)}
-          label="Stack:"
+          label="Công nghệ:"
           shouldDisableUpdates={false}
         />
 
         <DialogFooter>
           <Button className="import-btn" type="submit" onClick={doImport}>
-            Import
+            Nhập mã
           </Button>
         </DialogFooter>
       </DialogContent>

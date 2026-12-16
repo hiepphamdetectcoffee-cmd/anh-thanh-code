@@ -19,7 +19,7 @@ export function useDesignSystems(
       setDesignSystems(await client.fetchDesignSystems());
     } catch (error) {
       console.error("Failed to load design systems", error);
-      toast.error("Could not load design systems from the backend.");
+      toast.error("Không thể tải danh sách hệ thống thiết kế từ backend.");
     } finally {
       setIsLoading(false);
     }

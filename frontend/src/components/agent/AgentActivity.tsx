@@ -77,7 +77,7 @@ function ExpandablePrompt({ prompt }: { prompt: string }) {
             aria-expanded={isExpanded}
             className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-600 transition-colors hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
           >
-            {isExpanded ? "Less" : "More"}
+            {isExpanded ? "Thu gọn" : "Xem thêm"}
           </button>
         </div>
       )}
@@ -191,37 +191,37 @@ function getEventIcon(type: AgentEventType, toolName?: string) {
 
 function getEventTitle(event: AgentEvent): string {
   if (event.type === "thinking") {
-    if (event.status === "running") return "Thinking";
+    if (event.status === "running") return "Đang suy nghĩ";
     const duration = formatDuration(event.startedAt, event.endedAt);
-    return duration ? `Thought for ${duration}` : "Thought";
+    return duration ? `Đã suy nghĩ trong ${duration}` : "Đã suy nghĩ";
   }
   if (event.type === "assistant") {
-    return "Assistant response";
+    return "Phản hồi của AI";
   }
   if (event.type === "tool") {
     if (event.toolName === "create_file") {
-      return event.status === "running" ? "Creating file" : "Created file";
+      return event.status === "running" ? "Đang tạo tệp" : "Đã tạo tệp";
     }
     if (event.toolName === "edit_file") {
-      return event.status === "running" ? "Editing file" : "Edited file";
+      return event.status === "running" ? "Đang chỉnh sửa tệp" : "Đã chỉnh sửa tệp";
     }
     if (event.toolName === "generate_images") {
       const input = event.input as any;
       const output = event.output as any;
       const count = output?.images?.length || input?.count || 0;
       if (event.status === "running") {
-        return count ? `Generating ${count} image${count !== 1 ? "s" : ""}` : "Generating images";
+        return count ? `Đang tạo ${count} hình ảnh` : "Đang tạo hình ảnh";
       }
-      return count ? `Generated ${count} image${count !== 1 ? "s" : ""}` : "Generated images";
+      return count ? `Đã tạo ${count} hình ảnh` : "Đã tạo hình ảnh";
     }
     if (event.toolName === "remove_backgrounds") {
       const rbInput = event.input as any;
       const rbOutput = event.output as any;
       const rbCount = rbOutput?.images?.length || rbInput?.image_urls?.length || 0;
       if (event.status === "running") {
-        return rbCount > 1 ? `Removing ${rbCount} backgrounds` : "Removing background";
+        return rbCount > 1 ? `Đang tách nền ${rbCount} ảnh` : "Đang tách nền ảnh";
       }
-      return rbCount > 1 ? `Removed ${rbCount} backgrounds` : "Background removed";
+      return rbCount > 1 ? `Đã tách nền ${rbCount} ảnh` : "Đã tách nền ảnh";
     }
     if (event.toolName === "edit_images") {
       const editInput = event.input as { edits?: unknown[] } | null;
@@ -230,26 +230,26 @@ function getEventTitle(event: AgentEvent): string {
         editOutput?.images?.length || editInput?.edits?.length || 0;
       if (event.status === "running") {
         return editCount
-          ? `Editing ${editCount} image${editCount !== 1 ? "s" : ""}`
-          : "Editing images";
+          ? `Đang chỉnh sửa ${editCount} hình ảnh`
+          : "Đang chỉnh sửa hình ảnh";
       }
       return editCount
-        ? `Edited ${editCount} image${editCount !== 1 ? "s" : ""}`
-        : "Edited images";
+        ? `Đã chỉnh sửa ${editCount} hình ảnh`
+        : "Đã chỉnh sửa hình ảnh";
     }
     if (event.toolName === "retrieve_option") {
       return event.status === "running"
-        ? "Retrieving option"
-        : "Retrieved option";
+        ? "Đang tải phương án"
+        : "Đã tải phương án";
     }
     if (event.toolName === "save_assets") {
       const saveInput = event.input as any;
       const saveOutput = event.output as any;
       const saveCount = saveOutput?.images?.length || saveInput?.asset_ids?.length || 0;
       if (event.status === "running") {
-        return saveCount > 1 ? `Saving ${saveCount} assets` : "Saving asset";
+        return saveCount > 1 ? `Đang lưu ${saveCount} tài nguyên` : "Đang lưu tài nguyên";
       }
-      return saveCount > 1 ? `Saved ${saveCount} assets` : "Saved asset";
+      return saveCount > 1 ? `Đã lưu ${saveCount} tài nguyên` : "Đã lưu tài nguyên";
     }
     if (event.toolName === "extract_assets") {
       const extractInputDescriptions = getArrayField(event.input, "asset_descriptions");
@@ -261,8 +261,8 @@ function getEventTitle(event: AgentEvent): string {
         extractOutputAssets?.length || extractInputDescriptions?.length || 0;
       if (event.status === "running") {
         return extractCount > 1
-          ? `Extracting ${extractCount} assets`
-          : "Extracting asset";
+          ? `Đang trích xuất ${extractCount} hình ảnh`
+          : "Đang trích xuất hình ảnh";
       }
       if (
         extractOutputAssets &&
@@ -270,21 +270,21 @@ function getEventTitle(event: AgentEvent): string {
         successfulCount < requestedCount
       ) {
         return successfulCount > 0
-          ? `Extracted ${successfulCount} of ${requestedCount} assets`
-          : "Could not extract assets";
+          ? `Đã trích xuất ${successfulCount}/${requestedCount} hình ảnh`
+          : "Không thể trích xuất hình ảnh";
       }
       return extractCount > 1
-        ? `Extracted ${extractCount} assets`
-        : "Extracted asset";
+        ? `Đã trích xuất ${extractCount} hình ảnh`
+        : "Đã trích xuất hình ảnh";
     }
     if (event.toolName === "screenshot_preview") {
       return event.status === "running"
-        ? "Screenshotting preview"
-        : "Screenshotted preview";
+        ? "Đang chụp xem trước"
+        : "Đã chụp xem trước";
     }
-    return event.status === "running" ? "Running tool" : "Tool completed";
+    return event.status === "running" ? "Đang chạy công cụ" : "Hoàn thành công cụ";
   }
-  return "Activity";
+  return "Hoạt động";
 }
 
 
@@ -333,14 +333,14 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
     <div className="text-sm text-gray-700 dark:text-gray-200">
       {hasError && (
         <div className="rounded-md border border-red-200 dark:border-red-700 bg-red-50 dark:bg-red-900/30 p-3">
-          <div className="text-xs uppercase tracking-wide text-red-500">Error</div>
+          <div className="text-xs uppercase tracking-wide text-red-500">Lỗi</div>
           <div className="mt-1 text-sm text-red-700 dark:text-red-200">
             {output?.error}
           </div>
           {event.input && (
             <div className="mt-2">
               <div className="text-xs uppercase tracking-wide text-red-400">
-                Input
+                Đầu vào
               </div>
               {renderJson(event.input)}
             </div>
@@ -359,17 +359,17 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
               className="rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/60 p-3"
             >
               <div className="text-xs uppercase tracking-wide text-gray-400">
-                Edit {index + 1}
+                Chỉnh sửa {index + 1}
               </div>
               <div className="mt-2 grid gap-2">
                 <div>
-                  <div className="text-xs text-gray-500">Old</div>
+                  <div className="text-xs text-gray-500">Trước</div>
                   <div className="mt-1 rounded bg-red-50 dark:bg-red-900/30 p-2 text-xs font-mono text-red-700 dark:text-red-200 break-all">
                     {edit.old_text}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-gray-500">New</div>
+                  <div className="text-xs text-gray-500">Sau</div>
                   <div className="mt-1 rounded bg-emerald-50 dark:bg-emerald-900/30 p-2 text-xs font-mono text-emerald-700 dark:text-emerald-200 break-all">
                     {edit.new_text}
                   </div>
@@ -377,7 +377,7 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
               </div>
               {edit.replaced !== undefined && (
                 <div className="mt-2 text-xs text-gray-500">
-                  Replaced {edit.replaced} time{edit.replaced === 1 ? "" : "s"}
+                  Đã thay thế {edit.replaced} lần
                 </div>
               )}
             </div>
@@ -406,13 +406,13 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                     {item.url ? (
                       <img
                         src={item.url}
-                        alt={item.prompt || `Generated image ${index + 1}`}
+                        alt={item.prompt || `Ảnh đã tạo ${index + 1}`}
                         className="w-full rounded object-cover"
                         loading="lazy"
                       />
                     ) : (
                       <div className="aspect-square rounded bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs text-gray-400">
-                        Failed
+                        Thất bại
                       </div>
                     )}
                   </div>
@@ -449,16 +449,16 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
               {output.images.map((item: any, index: number) => (
                 <div key={`${item.image_url}-${index}`} className="flex gap-2 py-2">
                   <div className="w-1/2">
-                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Before</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Trước</div>
                     <img
                       src={item.image_url}
-                      alt={`Original image ${index + 1}`}
+                      alt={`Ảnh gốc ${index + 1}`}
                       className="w-full rounded object-cover"
                       loading="lazy"
                     />
                   </div>
                   <div className="w-1/2">
-                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">After</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Sau</div>
                     {item.result_url ? (
                       <div className="relative">
                         <div
@@ -472,14 +472,14 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                         />
                         <img
                           src={item.result_url}
-                          alt="Background removed"
+                          alt="Ảnh đã tách nền"
                           className="relative w-full rounded"
                           loading="lazy"
                         />
                       </div>
                     ) : (
                       <div className="aspect-square rounded bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs text-gray-400">
-                        Failed
+                        Thất bại
                       </div>
                     )}
                   </div>
@@ -506,12 +506,12 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                   const aspectRatio =
                     typeof item?.aspect_ratio === "string"
                       ? item.aspect_ratio
-                      : "match input";
+                      : "theo ảnh gốc";
                   return (
                     <div key={`${prompt || "edit"}-${index}`} className="py-3">
                       <div className="flex items-center justify-between gap-2">
                         <div className="text-xs font-medium text-gray-700 dark:text-gray-200">
-                          Edit {index + 1}
+                          Chỉnh sửa {index + 1}
                         </div>
                         <div className="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] text-violet-600 dark:bg-violet-900/30 dark:text-violet-300">
                           {aspectRatio}
@@ -527,8 +527,8 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                           <div key={`${url}-${imageIndex}`}>
                             <div className="mb-1 text-[10px] text-gray-500 dark:text-gray-400">
                               {imageIndex === 0
-                                ? "Main image"
-                                : `Reference ${imageIndex}`}
+                                ? "Ảnh chính"
+                                : `Ảnh tham khảo ${imageIndex}`}
                             </div>
                             <img
                               src={url}
@@ -562,11 +562,11 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                   <div key={`${prompt || "edit"}-${index}`} className="space-y-3 py-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="text-xs font-medium text-gray-700 dark:text-gray-200">
-                        Edit {index + 1}
+                        Chỉnh sửa {index + 1}
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500 dark:bg-gray-800 dark:text-gray-300">
-                          {item?.aspect_ratio || "match input"}
+                          {item?.aspect_ratio || "theo ảnh gốc"}
                         </span>
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] ${
@@ -575,7 +575,7 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                               : "bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-300"
                           }`}
                         >
-                          {succeeded ? "Complete" : "Failed"}
+                          {succeeded ? "Hoàn tất" : "Thất bại"}
                         </span>
                       </div>
                     </div>
@@ -583,35 +583,35 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <div className="mb-1 text-xs text-gray-500 dark:text-gray-400">
-                          Before
+                          Trước
                         </div>
                         {imageUrls[0] ? (
                           <img
                             src={imageUrls[0]}
-                            alt={`Main image for edit ${index + 1}`}
+                            alt={`Ảnh chính cho chỉnh sửa ${index + 1}`}
                             className="aspect-square w-full rounded object-contain bg-gray-50 dark:bg-gray-800"
                             loading="lazy"
                           />
                         ) : (
                           <div className="aspect-square rounded bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs text-gray-400">
-                            Missing
+                            Thiếu ảnh
                           </div>
                         )}
                       </div>
                       <div>
                         <div className="mb-1 text-xs text-gray-500 dark:text-gray-400">
-                          After
+                          Sau
                         </div>
                         {succeeded ? (
                           <img
                             src={item.result_url}
-                            alt={`Edited image ${index + 1}`}
+                            alt={`Ảnh đã chỉnh sửa ${index + 1}`}
                             className="aspect-square w-full rounded object-contain bg-gray-50 dark:bg-gray-800"
                             loading="lazy"
                           />
                         ) : (
                           <div className="aspect-square rounded bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs text-gray-400">
-                            Failed
+                            Thất bại
                           </div>
                         )}
                       </div>
@@ -619,7 +619,7 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                     {imageUrls.length > 1 && (
                       <div>
                         <div className="mb-1 text-xs text-gray-500 dark:text-gray-400">
-                          Reference images
+                          Ảnh tham khảo
                         </div>
                         <div className="grid grid-cols-3 gap-2">
                           {imageUrls
@@ -681,24 +681,24 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                 <div key={`${item.asset_id}-${index}`} className="flex gap-3 py-2">
                   <div className="w-1/2">
                     <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
-                      Saved asset
+                      Tài nguyên đã lưu
                     </div>
                     {item.public_url ? (
                       <img
                         src={item.public_url}
-                        alt={`Saved uploaded asset ${index + 1}`}
+                        alt={`Tài nguyên đã lưu ${index + 1}`}
                         className="w-full rounded object-cover"
                         loading="lazy"
                       />
                     ) : (
                       <div className="aspect-square rounded bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs text-gray-400">
-                        Failed
+                        Thất bại
                       </div>
                     )}
                   </div>
                   <div className="w-1/2 self-center">
                     <div className="text-xs text-gray-500 dark:text-gray-400">
-                      Permanent URL
+                      URL cố định
                     </div>
                     <div className="mt-1 break-all rounded bg-gray-50 p-2 font-mono text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-300">
                       {item.public_url}
@@ -835,7 +835,7 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
         <div>
           {event.status === "running" && (
             <div className="text-xs text-gray-600 dark:text-gray-400 py-1.5">
-              Rendering desktop and mobile previews...
+              Đang kết xuất bản xem trước máy tính và di động...
             </div>
           )}
           {event.status !== "running" && (
@@ -852,8 +852,8 @@ function renderToolDetails(event: AgentEvent, variantCode?: string) {
                     : null;
                 return (
                   <div key={viewport}>
-                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1 capitalize">
-                      {viewport}
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
+                      {viewport === "desktop" ? "Máy tính" : "Di động"}
                     </div>
                     {imageUrl ? (
                       <div className="max-h-96 overflow-y-auto rounded border border-gray-200 dark:border-gray-700">
@@ -1071,9 +1071,8 @@ function AgentActivity() {
                     <BsChevronRight className="text-gray-400 text-xs" />
                   )}
                   <span className="text-xs text-gray-500 dark:text-gray-400">
-                    Worked through {group.events.length} step
-                    {group.events.length !== 1 ? "s" : ""}
-                    {groupDuration ? ` in ${groupDuration}` : ""}
+                    Đã hoàn thành {group.events.length} bước
+                    {groupDuration ? ` trong ${groupDuration}` : ""}
                   </span>
                 </button>
                 {isExpanded && (
@@ -1100,10 +1099,10 @@ function AgentActivity() {
           <div className="flex items-center justify-between rounded-xl border border-violet-200 dark:border-violet-800 bg-gradient-to-r from-violet-50 to-white dark:from-violet-900/20 dark:to-zinc-900 px-3 py-2 shadow-[0_0_15px_-3px_rgba(139,92,246,0.3)] dark:shadow-[0_0_15px_-3px_rgba(139,92,246,0.4)] transition-all duration-500">
             <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
               <WorkingPulse />
-              <span>Working...</span>
+              <span>Đang xử lý...</span>
             </div>
             <div className="text-xs font-semibold text-gray-700 dark:text-gray-200">
-              Time so far {runningDuration || "--"}
+              Đã chạy {runningDuration || "--"}
             </div>
           </div>
           {events.map((event) => (

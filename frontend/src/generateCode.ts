@@ -7,9 +7,9 @@ import {
 import { FullGenerationSettings } from "./types";
 
 const ERROR_MESSAGE =
-  "Error generating code. Check the Developer Console AND the backend logs for details. Feel free to open a Github issue.";
+  "Lỗi khi tạo mã nguồn. Vui lòng kiểm tra Console trình duyệt và log backend để xem chi tiết.";
 
-const CANCEL_MESSAGE = "Code generation cancelled";
+const CANCEL_MESSAGE = "Đã hủy tạo mã nguồn";
 
 type WebSocketResponse = {
   type:

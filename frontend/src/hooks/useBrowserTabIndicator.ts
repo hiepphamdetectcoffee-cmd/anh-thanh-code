@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 
 const CODING_SETTINGS = {
-  title: "Coding...",
+  title: "Đang tạo mã...",
   favicon: "/favicon/coding.png",
 };
 const DEFAULT_SETTINGS = {
-  title: "Screenshot to Code",
+  title: "Ảnh Thành Code",
   favicon: "/favicon/main.png",
 };
 

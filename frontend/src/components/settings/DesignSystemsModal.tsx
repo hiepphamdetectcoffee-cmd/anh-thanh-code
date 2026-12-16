@@ -41,10 +41,10 @@ function DesignSystemsModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Design Systems</DialogTitle>
+          <DialogTitle>Hệ thống thiết kế</DialogTitle>
           <DialogDescription>
-            Define color, typography, and layout rules applied to every
-            generation.
+            Định nghĩa quy tắc màu sắc, phông chữ và bố cục được áp dụng cho mọi
+            lần tạo mã.
           </DialogDescription>
         </DialogHeader>
         <DesignSystemsManager

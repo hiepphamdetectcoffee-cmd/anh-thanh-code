@@ -3,6 +3,12 @@ import { useProjectStore } from "../../store/project-store";
 import { BsChevronDown, BsChevronRight } from "react-icons/bs";
 import { useState, useRef, useEffect, useCallback } from "react";
 
+const HISTORY_TYPE_LABELS: Record<string, string> = {
+  Create: "Tạo mới",
+  Edit: "Chỉnh sửa",
+  "Imported from code": "Nhập từ mã nguồn",
+};
+
 function MediaThumbnail({
   item,
   onPlayClick,
@@ -20,7 +26,7 @@ function MediaThumbnail({
       {firstImage ? (
         <img
           src={firstImage}
-          alt="Input screenshot"
+          alt="Ảnh đầu vào"
           className="w-full h-full object-cover"
           draggable={false}
         />
@@ -82,7 +88,7 @@ function ExpandedMedia({
         >
           <img
             src={img}
-            alt={`Input ${i + 1}`}
+            alt={`Ảnh đầu vào ${i + 1}`}
             className="w-full h-auto object-contain max-h-48"
             draggable={false}
           />
@@ -185,11 +191,11 @@ export default function HistoryDisplay() {
                           : "bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400"
                     }`}
                   >
-                    {item.type}
+                    {HISTORY_TYPE_LABELS[item.type] ?? item.type}
                   </span>
                   {item.parentVersion !== null && (
                     <span className="text-[10px] text-gray-400 dark:text-gray-500">
-                      from v{item.parentVersion}
+                      từ v{item.parentVersion}
                     </span>
                   )}
                 </div>
@@ -240,7 +246,7 @@ export default function HistoryDisplay() {
                 )}
                 {item.selectedElementTag && (
                   <p className="text-xs text-violet-500 dark:text-violet-400 mt-1">
-                    Target: <code className="font-mono text-[10px] bg-violet-100 dark:bg-violet-900/30 px-1 py-0.5 rounded">&lt;{item.selectedElementTag}&gt;</code>
+                    Phần tử: <code className="font-mono text-[10px] bg-violet-100 dark:bg-violet-900/30 px-1 py-0.5 rounded">&lt;{item.selectedElementTag}&gt;</code>
                   </p>
                 )}
                 <ExpandedMedia

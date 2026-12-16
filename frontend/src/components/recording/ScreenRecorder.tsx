@@ -75,7 +75,7 @@ function ScreenRecorder({
       mediaRecorder.start();
       setScreenRecorderState(ScreenRecorderState.RECORDING);
     } catch (error) {
-      toast.error("Could not start screen recording");
+      toast.error("Không thể bắt đầu quay màn hình");
       throw error;
     }
   };
@@ -99,7 +99,7 @@ function ScreenRecorder({
     if (screenRecordingDataUrl) {
       generateCode([screenRecordingDataUrl], "video");
     } else {
-      toast.error("Screen recording does not exist. Please try again.");
+      toast.error("Không tìm thấy video quay màn hình. Vui lòng thử lại.");
       throw new Error("No screen recording data url");
     }
   };
@@ -107,23 +107,23 @@ function ScreenRecorder({
   return (
     <div className="flex items-center justify-center my-3">
       {screenRecorderState === ScreenRecorderState.INITIAL && (
-        <Button onClick={startScreenRecording}>Record Screen</Button>
+        <Button onClick={startScreenRecording}>Quay màn hình</Button>
       )}
 
       {screenRecorderState === ScreenRecorderState.RECORDING && (
         <div className="flex items-center flex-col gap-y-4">
           <div className="flex items-center mr-2 text-xl gap-x-1">
             <span className="block h-10 w-10 bg-red-600 rounded-full mr-1 animate-pulse"></span>
-            <span>Recording...</span>
+            <span>Đang quay...</span>
           </div>
-          <Button onClick={stopScreenRecording}>Finish Recording</Button>
+          <Button onClick={stopScreenRecording}>Dừng quay</Button>
         </div>
       )}
 
       {screenRecorderState === ScreenRecorderState.FINISHED && (
         <div className="flex items-center flex-col gap-y-4 w-full max-w-md">
           <div className="flex items-center mr-2 text-xl gap-x-1">
-            <span>Screen Recording Captured.</span>
+            <span>Đã ghi lại video màn hình.</span>
           </div>
           {screenRecordingDataUrl && (
             <video
@@ -149,9 +149,9 @@ function ScreenRecorder({
                 setScreenRecorderState(ScreenRecorderState.INITIAL)
               }
             >
-              Re-record
+              Quay lại
             </Button>
-            <Button className="flex-1" onClick={kickoffGeneration}>Generate</Button>
+            <Button className="flex-1" onClick={kickoffGeneration}>Tạo mã nguồn</Button>
           </div>
         </div>
       )}

@@ -13,8 +13,8 @@ export function SelectAndEditToolbarButton() {
       data-testid="select-edit-toggle"
       title={
         inSelectAndEditMode
-          ? "Exit selection mode"
-          : "Select an element in the preview to target your edit"
+          ? "Thoát chế độ chọn"
+          : "Chọn một phần tử trên bản xem trước để chỉnh sửa chính xác"
       }
       className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors border ${
         inSelectAndEditMode
@@ -25,12 +25,12 @@ export function SelectAndEditToolbarButton() {
       {inSelectAndEditMode ? (
         <>
           <LuX className="w-3.5 h-3.5" />
-          Exit select mode
+          Thoát chế độ chọn
         </>
       ) : (
         <>
           <LuMousePointerClick className="w-3.5 h-3.5" />
-          Select & edit
+          Chọn & chỉnh sửa
         </>
       )}
     </button>

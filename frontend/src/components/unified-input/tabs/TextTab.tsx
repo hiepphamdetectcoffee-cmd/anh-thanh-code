@@ -14,10 +14,10 @@ interface Props {
 }
 
 const EXAMPLE_PROMPTS = [
-  "An ecommerce homepage for eco-friendly skincare with product grid, reviews, and newsletter signup",
-  "A portfolio site for a product designer with case studies, process steps, and contact",
-  "A mobile fitness app dashboard with workout plan, progress ring, and quick-start buttons",
-  "A music streaming app with now-playing, recommended playlists, and recent listens",
+  "Trang chủ thương mại điện tử mỹ phẩm thiên nhiên với lưới sản phẩm, đánh giá khách hàng và form đăng ký nhận tin",
+  "Trang portfolio cho nhà thiết kế sản phẩm với dự án tiêu biểu, quy trình làm việc và mục liên hệ",
+  "Bảng điều khiển ứng dụng tập luyện trên di động với lịch tập, vòng tròn tiến độ và nút bắt đầu nhanh",
+  "Ứng dụng nghe nhạc trực tuyến với thanh đang phát, danh sách phát gợi ý và lịch sử nghe gần đây",
 ];
 
 function TextTab({ doCreateFromText, stack, setStack, designSystem }: Props) {
@@ -30,7 +30,7 @@ function TextTab({ doCreateFromText, stack, setStack, designSystem }: Props) {
 
   const handleGenerate = () => {
     if (text.trim() === "") {
-      toast.error("Please enter a description");
+      toast.error("Vui lòng nhập mô tả giao diện");
       return;
     }
     doCreateFromText(text);
@@ -73,7 +73,7 @@ function TextTab({ doCreateFromText, stack, setStack, designSystem }: Props) {
             </div>
 
             <div className="text-center">
-              <h3 className="text-gray-700 dark:text-zinc-200 font-medium">Generate from Text</h3>
+              <h3 className="text-gray-700 dark:text-zinc-200 font-medium">Tạo giao diện từ văn bản</h3>
             </div>
           </div>
 
@@ -81,7 +81,7 @@ function TextTab({ doCreateFromText, stack, setStack, designSystem }: Props) {
             <Textarea
               ref={textareaRef}
               rows={4}
-              placeholder="Describe the UI you want to create..."
+              placeholder="Mô tả giao diện bạn muốn tạo..."
               className="w-full resize-none"
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -90,7 +90,7 @@ function TextTab({ doCreateFromText, stack, setStack, designSystem }: Props) {
             />
 
             <div className="flex flex-col gap-2">
-              <p className="text-xs text-gray-500 dark:text-zinc-400">Try an example:</p>
+              <p className="text-xs text-gray-500 dark:text-zinc-400">Thử một ví dụ:</p>
               <div className="flex flex-wrap gap-2">
                 {EXAMPLE_PROMPTS.map((example, index) => (
                   <button
@@ -117,11 +117,11 @@ function TextTab({ doCreateFromText, stack, setStack, designSystem }: Props) {
               size="lg"
               data-testid="text-generate"
             >
-              Generate
+              Tạo mã nguồn
             </Button>
 
             <p className="text-xs text-gray-400 dark:text-zinc-500 text-center">
-              Press Cmd/Ctrl + Enter to generate
+              Nhấn Cmd/Ctrl + Enter để tạo nhanh
             </p>
           </div>
         </div>

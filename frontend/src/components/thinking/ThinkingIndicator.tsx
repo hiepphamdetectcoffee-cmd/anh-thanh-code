@@ -55,11 +55,11 @@ function ThinkingIndicator() {
   }
 
   // Determine header text
-  let headerText = "AI Thinking";
+  let headerText = "AI đang suy nghĩ";
   if (isWaiting) {
-    headerText = "AI is thinking...";
+    headerText = "AI đang suy nghĩ...";
   } else if (isThinkingComplete && thinkingDuration !== undefined) {
-    headerText = `AI thought for ${thinkingDuration}s`;
+    headerText = `AI đã suy nghĩ trong ${thinkingDuration}s`;
   }
 
   const previewText = thinking ? getLastSentence(thinking) : "";
@@ -126,7 +126,7 @@ function ThinkingIndicator() {
             <span className="flex items-center gap-1">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
               <span className="text-xs text-green-600 dark:text-green-400">
-                {isWaiting ? "starting" : "reasoning"}
+                {isWaiting ? "đang khởi động" : "đang phân tích"}
               </span>
             </span>
           )}

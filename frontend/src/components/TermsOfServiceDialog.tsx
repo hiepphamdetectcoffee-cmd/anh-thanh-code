@@ -34,7 +34,7 @@ const TermsOfServiceDialog: React.FC<{
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="mb-2 text-xl">
-            Enter your email to get started
+            Nhập email để bắt đầu
           </AlertDialogTitle>
         </AlertDialogHeader>
 
@@ -49,27 +49,28 @@ const TermsOfServiceDialog: React.FC<{
         </div>
         <div className="flex flex-col space-y-3 text-sm">
           <p>
-            By providing your email, you consent to receiving occasional product
-            updates, and you accept the{" "}
+            Khi cung cấp email, bạn đồng ý nhận các cập nhật sản phẩm và chấp
+            nhận{" "}
             <a
               href="/legal/terms-of-service.html"
               target="_blank"
               className="underline"
             >
-              terms of service
+              điều khoản sử dụng
             </a>
             .{" "}
           </p>
 
           <p>
             {" "}
-            Prefer to run it yourself locally? This project is open source.{" "}
+            Muốn tự chạy trên máy cá nhân? Dự án này là mã nguồn mở theo giấy
+            phép MIT.{" "}
             <a
               href="https://github.com/abi/screenshot-to-code"
               target="_blank"
               className="underline"
             >
-              Download the code and get started on Github.
+              Xem mã nguồn gốc trên GitHub.
             </a>
           </p>
         </div>
@@ -79,13 +80,13 @@ const TermsOfServiceDialog: React.FC<{
             onClick={(e) => {
               if (!email.trim() || !email.trim().includes("@")) {
                 e.preventDefault();
-                toast.error("Please enter your email");
+                toast.error("Vui lòng nhập địa chỉ email hợp lệ");
               } else {
                 onSubscribe();
               }
             }}
           >
-            Agree & Continue
+            Đồng ý & Tiếp tục
           </AlertDialogAction>
         </AlertDialogFooter>
 
@@ -107,8 +108,8 @@ const TermsOfServiceDialog: React.FC<{
             ))}
           </div>
           <div className="text-gray-500 text-xs mt-4 text-center">
-            Designers and engineers from these organizations use Screenshot to
-            Code to build interfaces faster.
+            Các nhà thiết kế và kỹ sư từ những tổ chức này sử dụng công cụ
+            chuyển ảnh thành mã nguồn để dựng giao diện nhanh hơn.
           </div>
         </div>
       </AlertDialogContent>

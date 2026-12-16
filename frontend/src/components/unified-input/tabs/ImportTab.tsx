@@ -22,12 +22,12 @@ function ImportTab({ importFromCode }: Props) {
 
   const doImport = () => {
     if (code === "") {
-      toast.error("Please paste in some code");
+      toast.error("Vui lòng dán mã nguồn HTML vào ô nhập");
       return;
     }
 
     if (stack === undefined) {
-      toast.error("Please select your stack");
+      toast.error("Vui lòng chọn công nghệ sử dụng");
       return;
     }
 
@@ -84,7 +84,7 @@ function ImportTab({ importFromCode }: Props) {
             </div>
 
             <div className="text-center">
-              <h3 className="text-gray-700 dark:text-zinc-200 font-medium">Import Existing Code</h3>
+              <h3 className="text-gray-700 dark:text-zinc-200 font-medium">Nhập mã nguồn có sẵn</h3>
             </div>
           </div>
 
@@ -103,7 +103,7 @@ function ImportTab({ importFromCode }: Props) {
                 onChange={(e) => setCode(e.target.value)}
                 onKeyDown={handleKeyDown}
                 className="w-full h-48 font-mono text-sm resize-none"
-                placeholder="Paste your HTML code here or drag/drop a .html file..."
+                placeholder="Dán mã HTML vào đây hoặc kéo thả tệp .html..."
                 data-testid="import-input"
               />
             </div>
@@ -111,7 +111,7 @@ function ImportTab({ importFromCode }: Props) {
             <OutputSettingsSection
               stack={stack}
               setStack={(config: Stack) => setStack(config)}
-              label="Stack:"
+              label="Công nghệ:"
               shouldDisableUpdates={false}
             />
 
@@ -121,11 +121,11 @@ function ImportTab({ importFromCode }: Props) {
               size="lg"
               data-testid="import-submit"
             >
-              Import Code
+              Nhập mã nguồn
             </Button>
 
             <p className="text-xs text-gray-400 dark:text-zinc-500 text-center">
-              Press Cmd/Ctrl + Enter to import
+              Nhấn Cmd/Ctrl + Enter để nhập
             </p>
           </div>
         </div>

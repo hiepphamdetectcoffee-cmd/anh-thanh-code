@@ -19,6 +19,12 @@ interface Props {
   setAppTheme: React.Dispatch<React.SetStateAction<AppTheme>>;
 }
 
+const APP_THEME_LABELS: Record<AppTheme, string> = {
+  [AppTheme.SYSTEM]: "Hệ thống",
+  [AppTheme.LIGHT]: "Sáng",
+  [AppTheme.DARK]: "Tối",
+};
+
 function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
   // null = not yet known (loading / unreachable); otherwise the backend's answer.
   const [screenshotPreviewAvailable, setScreenshotPreviewAvailable] = useState<
@@ -55,7 +61,7 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Settings
+            Cài đặt
           </h1>
         </div>
 
@@ -64,17 +70,17 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
           <div className="rounded-lg border border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-800/60">
             <div className="border-b border-gray-100 px-4 py-3 dark:border-zinc-700">
               <h2 className="text-sm font-medium text-gray-900 dark:text-white">
-                Theme
+                Giao diện
               </h2>
             </div>
             <div className="divide-y divide-gray-100 dark:divide-zinc-700">
               <div className="flex items-center justify-between px-4 py-3">
                 <div>
                   <span className="text-sm text-gray-700 dark:text-zinc-300">
-                    App Theme
+                    Giao diện ứng dụng
                   </span>
                   <p className="mt-0.5 text-xs text-gray-500 dark:text-zinc-400">
-                    System default, with optional light/dark override
+                    Mặc định theo hệ thống, hoặc chọn thủ công sáng/tối
                   </p>
                 </div>
                 <Select
@@ -83,22 +89,22 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
                   onValueChange={(value) => setAppTheme(value as AppTheme)}
                 >
                   <SelectTrigger className="w-[140px]">
-                    {capitalize(appTheme)}
+                    {APP_THEME_LABELS[appTheme]}
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={AppTheme.SYSTEM}>System</SelectItem>
-                    <SelectItem value={AppTheme.LIGHT}>Light</SelectItem>
-                    <SelectItem value={AppTheme.DARK}>Dark</SelectItem>
+                    <SelectItem value={AppTheme.SYSTEM}>Hệ thống</SelectItem>
+                    <SelectItem value={AppTheme.LIGHT}>Sáng</SelectItem>
+                    <SelectItem value={AppTheme.DARK}>Tối</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="flex items-center justify-between px-4 py-3">
                 <div>
                   <span className="text-sm text-gray-700 dark:text-zinc-300">
-                    Code Editor Theme
+                    Giao diện trình soạn thảo mã
                   </span>
                   <p className="mt-0.5 text-xs text-gray-500 dark:text-zinc-400">
-                    Requires page refresh to update
+                    Cần tải lại trang để áp dụng thay đổi
                   </p>
                 </div>
                 <Select
@@ -130,22 +136,22 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
           <div className="rounded-lg border border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-800/60">
             <div className="border-b border-gray-100 px-4 py-3 dark:border-zinc-700">
               <h2 className="text-sm font-medium text-gray-900 dark:text-white">
-                API Keys
+                Khóa API
               </h2>
             </div>
             <div className="space-y-4 p-4">
               <div>
                 <p className="text-sm font-medium text-gray-700 dark:text-zinc-300">
-                  OpenAI API key
+                  Khóa API OpenAI
                 </p>
                 <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
-                  Only stored in your browser. Never stored on servers. Overrides
-                  your .env config.
+                  Chỉ lưu trên trình duyệt của bạn, không bao giờ lưu trên máy chủ.
+                  Ghi đè cấu hình trong tệp .env.
                 </p>
                 <Input
                   id="openai-api-key"
                   className="mt-2"
-                  placeholder="OpenAI API key"
+                  placeholder="Khóa API OpenAI"
                   value={settings.openAiApiKey || ""}
                   onChange={(e) =>
                     setSettings((s) => ({
@@ -159,11 +165,10 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
               {!IS_RUNNING_ON_CLOUD && (
                 <div>
                   <p className="text-sm font-medium text-gray-700 dark:text-zinc-300">
-                    OpenAI Base URL (optional)
+                    OpenAI Base URL (tùy chọn)
                   </p>
                   <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
-                    Replace with a proxy URL if you don't want to use the
-                    default.
+                    Thay bằng địa chỉ proxy nếu bạn không dùng endpoint mặc định.
                   </p>
                   <Input
                     id="openai-base-url"
@@ -182,16 +187,16 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
 
               <div>
                 <p className="text-sm font-medium text-gray-700 dark:text-zinc-300">
-                  Anthropic API key
+                  Khóa API Anthropic
                 </p>
                 <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
-                  Only stored in your browser. Never stored on servers. Overrides
-                  your .env config.
+                  Chỉ lưu trên trình duyệt của bạn, không bao giờ lưu trên máy chủ.
+                  Ghi đè cấu hình trong tệp .env.
                 </p>
                 <Input
                   id="anthropic-api-key"
                   className="mt-2"
-                  placeholder="Anthropic API key"
+                  placeholder="Khóa API Anthropic"
                   value={settings.anthropicApiKey || ""}
                   onChange={(e) =>
                     setSettings((s) => ({
@@ -204,16 +209,16 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
 
               <div>
                 <p className="text-sm font-medium text-gray-700 dark:text-zinc-300">
-                  Gemini API key
+                  Khóa API Gemini
                 </p>
                 <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
-                  Only stored in your browser. Never stored on servers. Overrides
-                  your .env config.
+                  Chỉ lưu trên trình duyệt của bạn, không bao giờ lưu trên máy chủ.
+                  Ghi đè cấu hình trong tệp .env.
                 </p>
                 <Input
                   id="gemini-api-key"
                   className="mt-2"
-                  placeholder="Gemini API key"
+                  placeholder="Khóa API Gemini"
                   value={settings.geminiApiKey || ""}
                   onChange={(e) =>
                     setSettings((s) => ({
@@ -227,16 +232,16 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
               {!IS_RUNNING_ON_CLOUD && (
                 <div>
                   <p className="text-sm font-medium text-gray-700 dark:text-zinc-300">
-                    Replicate API key
+                    Khóa API Replicate
                   </p>
                   <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
-                    Only stored in your browser. Never stored on servers. Overrides
-                    your .env config for image generation and editing.
+                    Chỉ lưu trên trình duyệt của bạn, không bao giờ lưu trên máy chủ.
+                    Ghi đè cấu hình .env cho tính năng tạo và chỉnh sửa ảnh.
                   </p>
                   <Input
                     id="replicate-api-key"
                     className="mt-2"
-                    placeholder="Replicate API key"
+                    placeholder="Khóa API Replicate"
                     value={settings.replicateApiKey || ""}
                     onChange={(e) =>
                       setSettings((s) => ({
@@ -254,17 +259,17 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
           <div className="rounded-lg border border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-800/60">
             <div className="border-b border-gray-100 px-4 py-3 dark:border-zinc-700">
               <h2 className="text-sm font-medium text-gray-900 dark:text-white">
-                Image Generation
+                Tạo hình ảnh minh họa
               </h2>
             </div>
             <div className="p-4">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-700 dark:text-zinc-300">
-                    Placeholder Images
+                    Ảnh minh họa tự động
                   </p>
                   <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
-                    More fun with it but if you want to save money, turn it off.
+                    Giúp bản xem trước sinh động hơn; hãy tắt nếu muốn tiết kiệm chi phí API.
                   </p>
                 </div>
                 <Switch
@@ -285,7 +290,7 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
           <div className="rounded-lg border border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-800/60">
             <div className="border-b border-gray-100 px-4 py-3 dark:border-zinc-700">
               <h2 className="text-sm font-medium text-gray-900 dark:text-white">
-                Screenshot Preview
+                Chụp xem trước tự động
               </h2>
             </div>
             <div className="p-4">
@@ -294,16 +299,15 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
                   <BsExclamationTriangleFill className="mt-0.5 shrink-0 text-amber-500" />
                   <div>
                     <p className="text-sm font-medium text-amber-800 dark:text-amber-200">
-                      Screenshot preview is unavailable
+                      Chụp xem trước không khả dụng
                     </p>
                     <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
-                      Headless Chromium isn't installed on the backend, so the
-                      agent can't render and visually verify its own output.
-                      Install it with{" "}
+                      Backend chưa cài Headless Chromium nên AI không thể tự kết
+                      xuất và kiểm tra trực quan giao diện. Hãy cài bằng lệnh{" "}
                       <code className="rounded bg-amber-100 px-1 py-0.5 font-mono dark:bg-amber-900/40">
                         playwright install chromium
                       </code>{" "}
-                      and restart the backend.
+                      rồi khởi động lại backend.
                     </p>
                   </div>
                 </div>
@@ -312,17 +316,17 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
                   <BsCheckCircleFill className="mt-0.5 shrink-0 text-emerald-500" />
                   <div>
                     <p className="text-sm text-gray-700 dark:text-zinc-300">
-                      Available
+                      Khả dụng
                     </p>
                     <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
-                      The agent renders your generated page in a headless browser
-                      to visually check its work and fix layout issues.
+                      AI sẽ tự kết xuất trang đã tạo trên trình duyệt ẩn để kiểm
+                      tra trực quan và sửa lỗi bố cục.
                     </p>
                   </div>
                 </div>
               ) : (
                 <p className="text-xs text-gray-500 dark:text-zinc-400">
-                  Checking backend capabilities…
+                  Đang kiểm tra kết nối backend…
                 </p>
               )}
             </div>
@@ -332,25 +336,25 @@ function SettingsTab({ settings, setSettings, appTheme, setAppTheme }: Props) {
           <div className="rounded-lg border border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-800/60">
             <div className="border-b border-gray-100 px-4 py-3 dark:border-zinc-700">
               <h2 className="text-sm font-medium text-gray-900 dark:text-white">
-                Screenshot by URL
+                Chụp màn hình từ URL
               </h2>
             </div>
             <div className="p-4">
               <p className="text-xs text-gray-500 dark:text-zinc-400">
-                If you want to use URLs directly instead of taking the screenshot
-                yourself, add a ScreenshotOne API key.{" "}
+                Nếu bạn muốn nhập URL trực tiếp thay vì tự chụp màn hình, hãy
+                thêm khóa API ScreenshotOne.{" "}
                 <a
                   href="https://screenshotone.com?via=screenshot-to-code"
                   className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300"
                   target="_blank"
                 >
-                  Get 100 screenshots/mo for free.
+                  Nhận miễn phí 100 ảnh chụp/tháng.
                 </a>
               </p>
               <Input
                 id="screenshot-one-api-key"
                 className="mt-3"
-                placeholder="ScreenshotOne API key"
+                placeholder="Khóa API ScreenshotOne"
                 value={settings.screenshotOneApiKey || ""}
                 onChange={(e) =>
                   setSettings((s) => ({

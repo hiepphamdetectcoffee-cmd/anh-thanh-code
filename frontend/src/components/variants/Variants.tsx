@@ -13,6 +13,11 @@ const IFRAME_WIDTH = 1280;
 const IFRAME_HEIGHT = 550;
 
 // Color-coded badge shown in the corner of each variant thumbnail.
+const BADGE_LABEL: Record<VariantLabelTone, string> = {
+  fast: "Nhanh",
+  max: "Tối đa",
+};
+
 const BADGE_TONE: Record<VariantLabelTone, string> = {
   fast: "bg-sky-500/90 text-white",
   max: "bg-amber-500/90 text-white",
@@ -151,7 +156,7 @@ function Variants() {
                 <span
                   className={`absolute top-1.5 right-1.5 z-10 rounded px-1.5 py-0.5 text-[10px] font-semibold leading-none shadow-sm ${BADGE_TONE[label.tone]}`}
                 >
-                  {label.text}
+                  {BADGE_LABEL[label.tone]}
                 </span>
               )}
               <VariantThumbnail
@@ -161,7 +166,7 @@ function Variants() {
               <div className="flex items-center px-2 py-1 bg-white dark:bg-zinc-900">
                 <span className="inline-flex min-w-0 items-center text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
                   <span className={`w-2 h-2 rounded-full mr-1.5 ${statusColor}`} />
-                  Option {index + 1}
+                  Phương án {index + 1}
                   {index < 9 && (
                     <span className="text-xs text-gray-400 dark:text-gray-500 font-mono ml-1">
                       (⌥{index + 1})
@@ -173,7 +178,7 @@ function Variants() {
                     className="ml-auto shrink-0 inline-flex items-center"
                     role="status"
                     aria-live="polite"
-                    aria-label="Working"
+                    aria-label="Đang xử lý"
                   >
                     <WorkingPulse />
                   </div>

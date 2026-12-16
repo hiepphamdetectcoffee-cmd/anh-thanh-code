@@ -36,7 +36,7 @@ export function UpdateImagePreview({ updateImages, setUpdateImages }: Props) {
             <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-gray-200 bg-white p-1 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
               <img
                 src={image}
-                alt={`Reference ${index + 1}`}
+                alt={`Ảnh tham khảo ${index + 1}`}
                 className="max-h-full max-w-full object-contain"
               />
             </div>
@@ -62,7 +62,7 @@ function UpdateImageUpload({ updateImages, setUpdateImages }: Props) {
   const handleButtonClick = () => {
     if (isAtLimit) {
       toast.error(
-        `You’ve reached the limit of ${MAX_UPDATE_IMAGES} reference images. Remove one to add another.`
+        `Đã đạt giới hạn ${MAX_UPDATE_IMAGES} ảnh tham khảo. Hãy xóa bớt 1 ảnh để thêm ảnh mới.`
       );
       return;
     }
@@ -75,7 +75,7 @@ function UpdateImageUpload({ updateImages, setUpdateImages }: Props) {
       try {
         if (updateImages.length >= MAX_UPDATE_IMAGES) {
           toast.error(
-            `You’ve reached the limit of ${MAX_UPDATE_IMAGES} reference images. Remove one to add another.`
+            `Đã đạt giới hạn ${MAX_UPDATE_IMAGES} ảnh tham khảo. Hãy xóa bớt 1 ảnh để thêm ảnh mới.`
           );
           return;
         }
@@ -84,9 +84,7 @@ function UpdateImageUpload({ updateImages, setUpdateImages }: Props) {
         let filesToAdd = Array.from(files);
         if (filesToAdd.length > remainingSlots) {
           toast.error(
-            `Only ${remainingSlots} more image${
-              remainingSlots === 1 ? "" : "s"
-            } will be added to stay within the ${MAX_UPDATE_IMAGES}-image limit.`
+            `Chỉ thêm được tối đa ${remainingSlots} ảnh nữa để không vượt quá giới hạn ${MAX_UPDATE_IMAGES} ảnh.`
           );
           filesToAdd = filesToAdd.slice(0, remainingSlots);
         }
@@ -96,7 +94,7 @@ function UpdateImageUpload({ updateImages, setUpdateImages }: Props) {
         setUpdateImages([...updateImages, ...newImages]);
         e.target.value = "";
       } catch (error) {
-        toast.error("Error reading image files");
+        toast.error("Không thể đọc tệp hình ảnh");
         console.error("Error reading files:", error);
       }
     }
@@ -123,8 +121,8 @@ function UpdateImageUpload({ updateImages, setUpdateImages }: Props) {
         }`}
         title={
           isAtLimit
-            ? `Limit reached (${MAX_UPDATE_IMAGES})`
-            : "Add images"
+            ? `Đã đạt giới hạn (${MAX_UPDATE_IMAGES})`
+            : "Thêm ảnh tham khảo"
         }
       >
         <LuPlus className="w-[18px] h-[18px]" />

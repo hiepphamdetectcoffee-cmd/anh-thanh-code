@@ -74,7 +74,7 @@ function UnifiedInputPane({
             data-testid="tab-upload"
           >
             <UploadIcon />
-            <span className="hidden sm:inline">Upload</span>
+            <span className="hidden sm:inline">Tải lên</span>
           </TabsTrigger>
           <TabsTrigger
             value="url"
@@ -90,7 +90,7 @@ function UnifiedInputPane({
             data-testid="tab-text"
           >
             <TextIcon />
-            <span className="hidden sm:inline">Text</span>
+            <span className="hidden sm:inline">Văn bản</span>
           </TabsTrigger>
           <TabsTrigger
             value="import"
@@ -98,7 +98,7 @@ function UnifiedInputPane({
             data-testid="tab-import"
           >
             <ImportIcon />
-            <span className="hidden sm:inline">Import</span>
+            <span className="hidden sm:inline">Nhập mã</span>
           </TabsTrigger>
         </TabsList>
 

@@ -8,7 +8,7 @@ function TipLink() {
       target="_blank"
       rel="noopener"
     >
-      Tips for better results
+      Mẹo để có kết quả đẹp hơn
     </a>
   );
 }

@@ -42,27 +42,27 @@ function UrlTab({
 
     if (!screenshotOneApiKey) {
       toast.error(
-        "Please add a ScreenshotOne API key in Settings. You can also upload screenshots directly in the Upload tab.",
+        "Vui lòng thêm khóa API ScreenshotOne trong mục Cài đặt. Bạn cũng có thể tải ảnh chụp màn hình trực tiếp ở thẻ Tải lên.",
         { duration: 6000 },
       );
       return;
     }
 
     if (!trimmedReferenceUrl) {
-      toast.error("Please enter a URL");
+      toast.error("Vui lòng nhập URL trang web");
       return;
     }
 
     if (trimmedReferenceUrl.toLowerCase().startsWith("file://")) {
       toast.error(
-        "file:// URLs can't be screenshot. If you're trying to import a local file, please use the Import tab.",
+        "Không thể chụp ảnh từ đường dẫn file://. Nếu muốn nhập tệp HTML cục bộ, hãy dùng thẻ Nhập mã.",
       );
       return;
     }
 
     if (isFigmaUrl(trimmedReferenceUrl)) {
       toast.error(
-        "Direct Figma import is not supported. Take a screenshot of your design or export the artboards as images, then use the Upload tab.",
+        "Chưa hỗ trợ nhập trực tiếp từ liên kết Figma. Hãy chụp màn hình hoặc xuất khung thiết kế thành ảnh rồi tải lên ở thẻ Tải lên.",
         { duration: 6000 },
       );
       return;
@@ -94,7 +94,7 @@ function UrlTab({
       );
     } catch (error) {
       console.error(error);
-      toast.error("Failed to capture screenshot. Check console for details.");
+      toast.error("Không thể chụp ảnh trang web. Xem chi tiết lỗi trong Console.");
     } finally {
       setIsLoading(false);
     }
@@ -118,10 +118,10 @@ function UrlTab({
           </span>
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-zinc-100">
-              Screenshot from URL
+              Chụp ảnh từ URL
             </h3>
             <p className="mt-0.5 text-xs leading-5 text-gray-500 dark:text-zinc-400">
-              Enter a public webpage and we’ll capture it before generating code.
+              Nhập địa chỉ trang web công khai để hệ thống tự động chụp màn hình và tạo mã nguồn.
             </p>
           </div>
         </div>
@@ -131,7 +131,7 @@ function UrlTab({
             htmlFor="reference-url"
             className="block text-xs font-medium text-gray-600 dark:text-zinc-300"
           >
-            Website URL
+            Địa chỉ trang web (URL)
           </label>
           <Input
             id="reference-url"
@@ -152,12 +152,11 @@ function UrlTab({
           />
           {isFigmaUrl(referenceUrl) ? (
             <p className="text-xs leading-5 text-amber-600 dark:text-amber-400">
-              Direct Figma import isn’t supported. Export your artboards as
-              images and use the Upload tab instead.
+              Chưa hỗ trợ nhập trực tiếp từ liên kết Figma. Hãy xuất khung thiết kế thành ảnh và dùng thẻ Tải lên.
             </p>
           ) : (
             <p className="text-[11px] text-gray-400 dark:text-zinc-500">
-              Requires a ScreenshotOne API key in Settings.
+              Yêu cầu khóa API ScreenshotOne trong mục Cài đặt.
             </p>
           )}
         </div>
@@ -175,8 +174,8 @@ function UrlTab({
         isAssetExtractionEnabled={isAssetExtractionEnabled}
         onAssetExtractionChange={setIsAssetExtractionEnabled}
         onGenerate={takeScreenshot}
-        actionLabel="Capture & Generate"
-        loadingActionLabel="Capturing…"
+        actionLabel="Chụp & Tạo mã"
+        loadingActionLabel="Đang chụp…"
         isActionLoading={isLoading}
         actionTestId="url-capture"
       />
