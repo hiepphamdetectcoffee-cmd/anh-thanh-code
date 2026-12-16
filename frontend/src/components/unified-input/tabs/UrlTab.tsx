@@ -1,0 +1,186 @@
+import { useRef, useState } from "react";
+import { LuGlobe2 } from "react-icons/lu";
+import { HTTP_BACKEND_URL } from "../../../config";
+import { Input } from "../../ui/input";
+import { toast } from "react-hot-toast";
+import { DesignSystemSelectorProps } from "../../settings/DesignSystemSelector";
+import { Stack } from "../../../lib/stacks";
+import ScreenshotToCodeControls from "../ScreenshotToCodeControls";
+
+interface Props {
+  screenshotOneApiKey: string | null;
+  doCreate: (
+    urls: string[],
+    inputMode: "image" | "video",
+    textPrompt?: string,
+    isAssetExtractionEnabled?: boolean,
+  ) => void;
+  stack: Stack;
+  setStack: (stack: Stack) => void;
+  designSystem: DesignSystemSelectorProps;
+}
+
+function isFigmaUrl(url: string): boolean {
+  return /^https?:\/\/([\w.-]*\.)?figma\.com\//i.test(url.trim());
+}
+
+function UrlTab({
+  doCreate,
+  screenshotOneApiKey,
+  stack,
+  setStack,
+  designSystem,
+}: Props) {
+  const [isLoading, setIsLoading] = useState(false);
+  const [referenceUrl, setReferenceUrl] = useState("");
+  const [textPrompt, setTextPrompt] = useState("");
+  const [isAssetExtractionEnabled, setIsAssetExtractionEnabled] = useState(true);
+  const textInputRef = useRef<HTMLTextAreaElement>(null);
+
+  async function takeScreenshot() {
+    const trimmedReferenceUrl = referenceUrl.trim();
+
+    if (!screenshotOneApiKey) {
+      toast.error(
+        "Vui lòng thêm khóa API ScreenshotOne trong mục Cài đặt. Bạn cũng có thể tải ảnh chụp màn hình trực tiếp ở thẻ Tải lên.",
+        { duration: 6000 },
+      );
+      return;
+    }
+
+    if (!trimmedReferenceUrl) {
+      toast.error("Vui lòng nhập URL trang web");
+      return;
+    }
+
+    if (trimmedReferenceUrl.toLowerCase().startsWith("file://")) {
+      toast.error(
+        "Không thể chụp ảnh từ đường dẫn file://. Nếu muốn nhập tệp HTML cục bộ, hãy dùng thẻ Nhập mã.",
+      );
+      return;
+    }
+
+    if (isFigmaUrl(trimmedReferenceUrl)) {
+      toast.error(
+        "Chưa hỗ trợ nhập trực tiếp từ liên kết Figma. Hãy chụp màn hình hoặc xuất khung thiết kế thành ảnh rồi tải lên ở thẻ Tải lên.",
+        { duration: 6000 },
+      );
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      const response = await fetch(`${HTTP_BACKEND_URL}/api/screenshot`, {
+        method: "POST",
+        body: JSON.stringify({
+          url: trimmedReferenceUrl,
+          apiKey: screenshotOneApiKey,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to capture screenshot");
+      }
+
+      const res = await response.json();
+      doCreate(
+        [res.url],
+        "image",
+        textPrompt,
+        isAssetExtractionEnabled,
+      );
+    } catch (error) {
+      console.error(error);
+      toast.error("Không thể chụp ảnh trang web. Xem chi tiết lỗi trong Console.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  const handleTextKeyDown = (
+    event: React.KeyboardEvent<HTMLTextAreaElement>,
+  ) => {
+    if (event.key === "Enter" && !event.shiftKey && !isLoading) {
+      event.preventDefault();
+      takeScreenshot();
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+        <div className="flex items-start gap-3 border-b border-gray-100 px-4 py-4 dark:border-zinc-800 sm:px-5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500 dark:bg-zinc-800 dark:text-zinc-400">
+            <LuGlobe2 className="h-4 w-4" />
+          </span>
+          <div>
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-zinc-100">
+              Chụp ảnh từ URL
+            </h3>
+            <p className="mt-0.5 text-xs leading-5 text-gray-500 dark:text-zinc-400">
+              Nhập địa chỉ trang web công khai để hệ thống tự động chụp màn hình và tạo mã nguồn.
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-2 px-4 py-4 sm:px-5">
+          <label
+            htmlFor="reference-url"
+            className="block text-xs font-medium text-gray-600 dark:text-zinc-300"
+          >
+            Địa chỉ trang web (URL)
+          </label>
+          <Input
+            id="reference-url"
+            type="url"
+            inputMode="url"
+            autoComplete="url"
+            placeholder="https://example.com"
+            onChange={(event) => setReferenceUrl(event.target.value)}
+            value={referenceUrl}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !isLoading) {
+                event.preventDefault();
+                takeScreenshot();
+              }
+            }}
+            className="h-11 w-full"
+            data-testid="url-input"
+          />
+          {isFigmaUrl(referenceUrl) ? (
+            <p className="text-xs leading-5 text-amber-600 dark:text-amber-400">
+              Chưa hỗ trợ nhập trực tiếp từ liên kết Figma. Hãy xuất khung thiết kế thành ảnh và dùng thẻ Tải lên.
+            </p>
+          ) : (
+            <p className="text-[11px] text-gray-400 dark:text-zinc-500">
+              Yêu cầu khóa API ScreenshotOne trong mục Cài đặt.
+            </p>
+          )}
+        </div>
+      </div>
+
+      <ScreenshotToCodeControls
+        textPrompt={textPrompt}
+        onTextPromptChange={setTextPrompt}
+        textInputRef={textInputRef}
+        onTextInputKeyDown={handleTextKeyDown}
+        stack={stack}
+        setStack={setStack}
+        designSystem={designSystem}
+        showAssetExtraction
+        isAssetExtractionEnabled={isAssetExtractionEnabled}
+        onAssetExtractionChange={setIsAssetExtractionEnabled}
+        onGenerate={takeScreenshot}
+        actionLabel="Chụp & Tạo mã"
+        loadingActionLabel="Đang chụp…"
+        isActionLoading={isLoading}
+        actionTestId="url-capture"
+      />
+    </div>
+  );
+}
+
+export default UrlTab;
